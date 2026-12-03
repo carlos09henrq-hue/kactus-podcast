@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel | Kactus</title>
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,300..800&family=Londrina+Solid:wght@400;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css?v=20261123c">
+<link rel="stylesheet" href="css/admin.css?v=20261123c">
+</head>
+<body class="adm">
+
+<!-- entrada -->
+<section class="entrada noite" id="entrada">
+  <form class="entrada-cartao pesponto" id="formEntrada">
+    <img src="assets/img/kactus-selo.png" alt="" width="72" height="72">
+    <h1 class="mix t3">Painel do <em>Kactus</em></h1>
+    <label for="senha">Senha</label>
+    <input id="senha" type="password" autocomplete="current-password" required>
+    <p class="erro" id="erroEntrada" role="alert"></p>
+    <button class="btn" type="submit">Entrar</button>
+    <p class="miudo">Protótipo: a senha fica em config.js e os dados ficam neste navegador. Na fase 3 o login e os dados vão pro servidor.</p>
+  </form>
+</section>
+
+<div class="painel" id="painel" hidden>
+  <aside class="lateral noite">
+    <a class="lateral-marca" href="index.html" target="_blank"><img src="assets/img/kactus-selo.png" alt="" width="40" height="40"><span>painel <b>kactus</b></span></a>
+    <nav class="abas" role="tablist" aria-label="Seções do painel">
+      <button role="tab" data-aba="geral" aria-selected="true">Visão geral</button>
+      <button role="tab" data-aba="funil">Funil de vendas</button>
+      <button role="tab" data-aba="contatos">Contatos <span class="contador" id="novos" hidden></span></button>
+      <button role="tab" data-aba="reunioes">Reuniões</button>
+      <button role="tab" data-aba="inteligencia">Inteligência</button>
+      <button role="tab" data-aba="dicas">Dicas</button>
+    </nav>
+    <div class="lateral-ferramentas">
+      <button class="ferramenta" id="exportar">Exportar contatos (CSV)</button>
+      <button class="ferramenta" id="exemplos">Carregar dados de exemplo</button>
+      <button class="ferramenta perigo" id="limpar">Apagar todos os dados</button>
+      <button class="ferramenta" id="sair">Sair</button>
+    </div>
+  </aside>
+
+  <main class="principal dia">
+    <section class="aba" id="aba-geral" role="tabpanel">
+      <header class="aba-topo"><h2 class="mix t3">Visão <em>geral</em></h2><p class="miudo" id="atualizado"></p></header>
+      <div class="kpis" id="kpis"></div>
+      <div class="grade-2">
+        <article class="bloco"><h3>Caminho do visitante</h3><div id="caminho"></div></article>
+        <article class="bloco"><h3>Até onde chegam no diagnóstico</h3><div id="desistencia"></div></article>
+      </div>
+      <article class="bloco"><h3>Pra chamar primeiro</h3><p class="miudo">Quem está mais quente e ainda não marcou conversa ou viu os pacotes e parou.</p><div id="prioridade"></div></article>
+    </section>
+
+    <section class="aba" id="aba-funil" role="tabpanel" hidden>
+      <header class="aba-topo"><h2 class="mix t3">Funil de <em>vendas</em></h2><p class="miudo">Arraste os cartões entre as etapas (ou mude a etapa dentro do contato).</p></header>
+      <div class="kanban" id="kanban"></div>
+    </section>
+
+    <section class="aba" id="aba-contatos" role="tabpanel" hidden>
+      <header class="aba-topo"><h2 class="mix t3">Contatos</h2>
+        <div class="filtros"><input type="search" id="busca" placeholder="Buscar empresa, nome, cidade…" aria-label="Buscar contatos"><select id="filtroStatus" aria-label="Filtrar por etapa"></select></div>
+      </header>
+      <div class="tabela-caixa"><table class="tabela" id="tabela"></table></div>
+    </section>
+
+    <section class="aba" id="aba-reunioes" role="tabpanel" hidden>
+      <header class="aba-topo"><h2 class="mix t3">Reuniões</h2></header>
+      <div id="listaReunioes"></div>
+    </section>
+
+    <section class="aba" id="aba-inteligencia" role="tabpanel" hidden>
+      <header class="aba-topo"><h2 class="mix t3">Inteligência</h2><p class="miudo">Tudo agrupado e sem nomes: o que o mercado está dizendo pro Kactus.</p></header>
+      <div class="rankings" id="rankings"></div>
+    </section>
+
+    <section class="aba" id="aba-dicas" role="tabpanel" hidden>
+      <header class="aba-topo"><h2 class="mix t3">Dicas pra <em>fechar mais</em></h2><p class="miudo">Geradas a partir das respostas. Quanto mais diagnósticos, melhores ficam.</p></header>
+      <ol class="dicas" id="dicas"></ol>
+    </section>
+  </main>
+</div>
+
+<!-- detalhe do contato -->
+<div class="gaveta-fundo" id="gavetaFundo" hidden></div>
+<aside class="gaveta" id="gaveta" hidden aria-labelledby="gavetaTitulo" role="dialog" aria-modal="true"></aside>
+
+<script src="js/config.js?v=20261123c"></script>
+<script src="js/comum.js?v=20261123c"></script>
+<script src="js/perguntas.js?v=20261123c"></script>
+<script src="js/admin.js?v=20261123c"></script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /
+# PRÉVIA: quando o site for ao ar de verdade, trocar por "Allow: /"

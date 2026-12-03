@@ -1,0 +1,72 @@
+/* Varal de cordel no sertão (js/varal.js monta e anima) */
+.varal-bloco { margin-top: clamp(4.5rem, 9vw, 7.5rem); }
+.varal {
+  --fw: 200px;
+  position: relative; height: 640px; margin-top: .6rem; overflow: hidden;
+  touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab;
+  /* some suave em cima, embaixo e nos lados: nada de corte seco */
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 12%, #000 84%, transparent 100%), linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(180deg, transparent 0, #000 12%, #000 84%, transparent 100%), linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+  mask-composite: intersect;
+}
+.varal.arrastando { cursor: grabbing; }
+.varal-ceu {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(circle at 23% 41%, #fff1c9 0 .9%, rgba(255, 214, 140, .9) 1.6%, rgba(255, 180, 100, .35) 5%, transparent 16%),
+    radial-gradient(ellipse 50% 34% at 23% 46%, rgba(255, 190, 110, .55), transparent 70%),
+    linear-gradient(180deg, var(--cafe) 0%, #3a1e15 8%, #6e3322 20%, #b25a32 34%, #e08f52 48%, #f4bd78 60%, #f7c886 61.5%, #d08a52 63%, #a9653a 74%, #7a4528 88%, #4a2818 100%);
+}
+.varal-camada {
+  position: absolute; left: 0; top: 0; height: 100%; pointer-events: none;
+  background-repeat: repeat-x; background-size: auto 100%; background-position: 0 0;
+  will-change: transform;
+}
+.varal-camada.longe { background-image: url("../assets/img/sertao/longe.svg"); }
+.varal-camada.meio { background-image: url("../assets/img/sertao/meio.svg"); }
+.varal-camada.chao-meio { background-image: url("../assets/img/sertao/chao-meio.svg"); }
+.varal-camada.chao-perto { background-image: url("../assets/img/sertao/chao-perto.svg"); }
+.varal-faixa { position: absolute; left: 0; top: 0; height: 100%; will-change: transform; }
+.varal-postes { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.varal-trilho { position: absolute; inset: 0; }
+.varal-areia { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* folheto de cordel pendurado no pregador */
+.folheto {
+  position: absolute; top: 0; width: var(--fw); padding-top: calc(var(--fw) * .05);
+  transform-origin: 50% 0; will-change: transform;
+  text-decoration: none; color: var(--cafe); -webkit-user-drag: none;
+}
+.folheto::before { /* pregador de madeira */
+  content: ""; position: absolute; top: calc(var(--fw) * -.08); left: 50%; z-index: 3;
+  width: calc(var(--fw) * .065); height: calc(var(--fw) * .17); margin-left: calc(var(--fw) * -.0325); border-radius: 3px;
+  background: linear-gradient(90deg, #d8ab6c 0 55%, #9e7340 55%);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, .45);
+}
+.folheto-capa {
+  position: relative;
+  display: flex; flex-direction: column; aspect-ratio: 3 / 4.25; padding: calc(var(--fw) * .05);
+  background-color: #EAD2A2;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .08 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  box-shadow: 0 18px 30px rgba(20, 8, 3, .55), 0 2px 0 rgba(120, 80, 40, .35);
+  border-radius: 1px 1px 3px 3px;
+}
+/* papel pegando luz quando vira com o vento (o --luz vem do varal.js) */
+.folheto-capa::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(105deg, rgba(255, 236, 196, .45) 0%, rgba(255, 236, 196, 0) 45%, rgba(70, 34, 12, .32) 100%);
+  opacity: var(--luz, 0); mix-blend-mode: soft-light;
+}
+.folheto-moldura { flex: 1; display: flex; flex-direction: column; border: 3px solid var(--cafe); outline: 1px solid var(--cafe); outline-offset: 3px; padding: calc(var(--fw) * .045) calc(var(--fw) * .045) calc(var(--fw) * .035); min-height: 0; }
+.folheto-titulo { font-family: var(--f-titulo); font-size: calc(var(--fw) * .1); line-height: 1; text-align: center; margin: 0; text-transform: uppercase; }
+.folheto-arte { flex: 1; min-height: 0; display: grid; place-items: center; margin: 8px 0; overflow: hidden; --papel: #EAD2A2; color: var(--cafe); }
+.folheto-arte svg { width: 72%; height: auto; max-height: 100%; }
+.folheto-arte img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(2.1) brightness(1.08); mix-blend-mode: multiply; pointer-events: none; }
+.folheto-rodape { font-family: var(--f-texto); font-weight: 700; font-size: max(.72rem, calc(var(--fw) * .058)); letter-spacing: 0; text-align: center; line-height: 1.25; margin: 0; }
+a.folheto:focus-visible { outline: none; }
+a.folheto:focus-visible .folheto-capa { outline: 3px solid var(--dourado-2, #E8B84A); outline-offset: 4px; }
+
+/* reduzir movimento: tudo parado, a faixa rola na mão */
+.varal.estatico { overflow-x: auto; overflow-y: hidden; cursor: auto; scrollbar-width: thin; }
+.varal.estatico .varal-camada { width: 100% !important; }

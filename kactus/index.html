@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow"><!-- PRÉVIA: tirar esta linha quando o site for ao ar de verdade -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kactus Podcast | Histórias que conectam</title>
+<meta name="description" content="O Kactus Podcast junta histórias, gente e ideia boa no mesmo banco. Um produto do Grupo Lupa 1, com espaço pra sua marca aparecer.">
+<meta name="theme-color" content="#1E140E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kactus Podcast | Histórias que conectam">
+<meta property="og:description" content="Podcast do Grupo Lupa 1. Conheça o projeto e monte a estratégia de divulgação da sua marca.">
+<meta property="og:image" content="assets/img/kactus-logo-mascote.png">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- carregamento "Se achegue": CSS crítico inline, pinta antes das fontes e do resto -->
+<style>
+body.carregando{overflow:hidden}
+#loader{--g:clamp(1rem,4vw,3.5rem);position:fixed;inset:0;z-index:100;color:#F7E2BE;font-family:"DM Sans",system-ui,-apple-system,sans-serif;background:radial-gradient(120% 75% at 28% 64%,#6a3317 0%,#2c170c 46%,#140b07 100%);transition:transform 1.25s cubic-bezier(.76,0,.24,1),opacity .6s ease;will-change:transform}
+.loader-rapido #loader{display:none}
+#loader p{margin:0}
+#loader .ld-3d{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.4s ease}
+#loader.ld-3d-vivo .ld-3d{opacity:1}
+.ld-grao{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:7}
+.ld-granulado .ld-grao::after{content:"";position:absolute;inset:-50%;background-image:var(--ld-ruido);opacity:.08;mix-blend-mode:overlay;animation:ld-ruido .9s steps(4) infinite}
+.ld-hud{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;padding:calc(var(--g) + env(safe-area-inset-top)) calc(var(--g) + env(safe-area-inset-right)) calc(var(--g) + env(safe-area-inset-bottom)) calc(var(--g) + env(safe-area-inset-left))}
+.ld-topo{text-shadow:0 1px 12px rgba(20,11,7,.6);display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;font-size:.64rem;font-weight:700;line-height:1.6;letter-spacing:.3em;text-transform:uppercase;animation:ld-entra .9s .1s both}
+.ld-marca{font:400 1.1rem/1 "Anton",Impact,sans-serif;letter-spacing:.08em}
+.ld-marca span{color:#EAC68C}
+.ld-coord{text-align:right;opacity:.72}
+.ld-base{animation:ld-entra .9s .2s both}
+.ld-frase{display:flex;align-items:center;gap:.7em;margin-bottom:.55rem!important;font-size:.7rem;font-weight:600;line-height:1.4;letter-spacing:.24em;text-transform:uppercase;color:#EAC68C}
+.ld-frase::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor;animation:ld-pisca 1s steps(2) infinite}
+.ld-linha{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem}
+.ld-titulo{font:900 clamp(2.7rem,6.6vw,5.8rem)/.92 "Londrina Solid","Anton",Impact,sans-serif;letter-spacing:0;text-shadow:0 2px 24px rgba(20,11,7,.5)}
+#loader.pronto .ld-titulo{color:#EAC68C}
+.ld-pct{font:400 clamp(2rem,3.6vw,3.2rem)/1 "Anton",Impact,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ld-pct small{margin-left:.25em;font:700 .3em/1 "DM Sans",sans-serif;vertical-align:.2em;letter-spacing:.08em;opacity:.8}
+.ld-fio{position:relative;height:14px;margin-top:1rem}
+.ld-fio i{position:absolute;display:block}
+.ld-fio-base,.ld-fio-cheio{left:0;right:0;top:50%;height:2px;margin-top:-1px;background:repeating-linear-gradient(90deg,currentColor 0 9px,transparent 9px 15px)}
+.ld-fio-base{color:rgba(247,226,190,.22)}
+.ld-fio-cheio{color:#EAC68C;height:3px;margin-top:-1.5px;clip-path:inset(0 100% 0 0);filter:drop-shadow(0 0 5px rgba(255,196,120,.7))}
+.ld-no{left:-5px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#F7E2BE;box-shadow:0 0 0 3px #942B06,0 0 18px 5px rgba(255,190,110,.5)}
+.ld-tag{position:absolute;left:0;top:0;z-index:5;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .6s ease;font:600 .6rem/1.3 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;color:#F7E2BE;will-change:transform}
+.ld-tag.on{opacity:1}
+.ld-tag i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border:1px solid #EAC68C;border-radius:50%;box-shadow:0 0 8px rgba(255,200,120,.6)}
+.ld-tag::after{content:"";position:absolute;left:3px;top:-3px;width:40px;height:1px;background:rgba(234,198,140,.7);transform-origin:0 0;transform:rotate(-45deg)}
+.ld-tag span{position:absolute;left:30px;bottom:28px;white-space:nowrap;padding:.4em .65em;border:1px solid rgba(234,198,140,.45);background:rgba(20,11,7,.42);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.ld-tag b{color:#EAC68C;font-weight:700}
+.ld-tag.esq::after{left:-3px;transform:rotate(-135deg)}
+.ld-tag.esq span{left:auto;right:30px}
+.ld-borda{position:absolute;left:0;right:0;top:100%;height:16px;background:#7a2a0b;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.ld-borda::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:repeating-linear-gradient(90deg,#EAC68C 0 10px,transparent 10px 17px)}
+#loader.saindo{transform:translate3d(0,calc(-100% - 24px),0);pointer-events:none}
+#loader.sumindo{opacity:0}
+.ld-sem-3d .ld-tag{display:none}
+.troca{animation:ld-troca .55s cubic-bezier(.2,.7,.1,1) both}
+@keyframes ld-troca{from{opacity:0;transform:translateY(.45em)}}
+@keyframes ld-entra{from{opacity:0;transform:translateY(14px)}}
+@keyframes ld-pisca{50%{opacity:.2}}
+@keyframes ld-ruido{0%{transform:translate(0,0)}25%{transform:translate(-4%,3%)}50%{transform:translate(3%,-4%)}75%{transform:translate(-2%,-3%)}100%{transform:translate(2%,4%)}}
+@media (max-width:600px){.ld-topo{font-size:.56rem;letter-spacing:.2em}.ld-marca{font-size:.95rem}.ld-frase{font-size:.62rem;letter-spacing:.18em}.ld-tag{font-size:.52rem}.ld-tag::after{width:28px}.ld-tag span{left:20px;bottom:19px}.ld-tag.esq span{right:20px}}
+@media (prefers-reduced-motion:reduce){#loader{transition:opacity .6s ease}}
+</style>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,300..800&family=Londrina+Solid:wght@400;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,300..800&family=Londrina+Solid:wght@400;900&display=swap"></noscript>
+<link rel="preload" as="image" href="assets/img/kactus-logo-mascote.png" fetchpriority="high">
+<link rel="stylesheet" href="css/base.css?v=20261123c">
+<link rel="stylesheet" href="css/home.css?v=20261123c">
+<link rel="stylesheet" href="css/v2.css?v=20261123c">
+  <link rel="stylesheet" href="css/varal.css?v=20261123c">
+</head>
+<body class="carregando">
+
+<!-- ============ CARREGAMENTO: "Se achegue" (js/carregamento.js + js/carregamento-3d.js) ============ -->
+<div id="loader" role="status" aria-busy="true">
+  <canvas class="ld-3d" aria-hidden="true"></canvas>
+  <div class="ld-tag" data-tag="1" aria-hidden="true"><i></i><span>Nº01 · Mandacaru <b>00</b>%</span></div>
+  <div class="ld-tag esq" data-tag="2" aria-hidden="true"><i></i><span>Nº02 · Braço aberto <b>00</b>%</span></div>
+  <div class="ld-tag" data-tag="3" aria-hidden="true"><i></i><span>Nº03 · Chapéu de couro <b>00</b>%</span></div>
+  <div class="ld-hud" aria-hidden="true">
+    <div class="ld-topo">
+      <p class="ld-marca">Kactus <span>Podcast</span></p>
+      <p class="ld-coord">05°05′S · 42°48′O<br>Teresina, Piauí</p>
+    </div>
+    <div class="ld-base">
+      <p class="ld-frase">Aguando o mandacaru</p>
+      <div class="ld-linha">
+        <p class="ld-titulo">Avexe não…</p>
+        <p class="ld-pct"><span class="ld-num">000</span><small>%</small></p>
+      </div>
+      <div class="ld-fio"><i class="ld-fio-base"></i><i class="ld-fio-cheio"></i><i class="ld-no"></i></div>
+    </div>
+  </div>
+  <div class="ld-grao" aria-hidden="true"></div>
+  <div class="ld-borda" aria-hidden="true"></div>
+  <span class="sr-only">Carregando o site do Kactus Podcast</span>
+</div>
+<script src="js/carregamento.js?v=20261123c"></script>
+<script>
+/* rede de segurança: se o carregamento travar, o site aparece mesmo assim */
+setTimeout(function(){var l=document.getElementById("loader"),K=window.KCarrega,b=document.body;if(!l)return;if(K&&K.forcar)return K.forcar();l.remove();b.classList.remove("carregando","js-intro");b.classList.add("carregado");},15000);
+</script>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- ============ TOPO ============ -->
+<header class="topo" id="topo">
+  <a class="topo-marca" href="#inicio" aria-label="Kactus Podcast, início">
+    <img src="assets/img/kactus-selo.png" alt="" width="44" height="44">
+    <span>kactus <b>podcast</b></span>
+  </a>
+  <nav class="topo-nav" id="menu" aria-label="Principal">
+    <a href="#inicio">Início</a>
+    <a href="#o-kactus">O Kactus</a>
+    <a href="#apresentador">Apresentador</a>
+    <a href="#projetos">Projetos</a>
+    <a href="#para-sua-marca">Para sua marca</a>
+    <a href="#contato">Contato</a>
+    <a class="btn topo-cta" href="diagnostico.html" data-ir-diagnostico>Quero divulgar</a>
+  </nav>
+  <button class="topo-menu" id="botaoMenu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span class="sr-only">Abrir menu</span></button>
+</header>
+
+<main id="conteudo">
+
+<!-- ============ ABERTURA: a logo do Kactus em 3D bem no centro (composição do ousmaneballondor.fr) ============ -->
+<section class="hero dia estudio hero-foto" id="inicio">
+  <p class="hero-marca" translate="no" aria-hidden="true">Kactus</p>
+  <div class="hero-logo">
+    <img class="hero-logo-plano" src="assets/img/kactus-logo-mascote.png" alt="Kactus Podcast" width="1000" height="606" fetchpriority="high">
+  </div>
+  <canvas class="hero-3d" aria-hidden="true"></canvas>
+  <div class="hero-texto">
+    <h1 class="mix t1 hero-titulo">Histórias que <em>conectam</em></h1>
+    <p class="hero-quinta"><span class="hero-quinta-selo">Episódio novo</span><span class="hero-quinta-frase">Quinta às 18h tem <em>Kactus</em></span></p>
+    <p class="lead hero-lead">O Kactus Podcast junta histórias, gente e ideia boa no mesmo banco. É conversa que aproxima públicos diferentes e abre espaço pra sua marca aparecer de um jeito que o povo lembra.</p>
+    <div class="hero-acoes">
+      <a class="btn vazado" href="#o-kactus">Conheça o Kactus</a>
+      <a class="btn" href="diagnostico.html" data-ir-diagnostico>Quero divulgar minha marca</a>
+    </div>
+  </div>
+  <!-- v2: "Desce aí" e o selo da Lupa 1 saem de dentro da grama e ficam juntos no canto esquerdo, acima do chão -->
+  <div class="hero-rodape">
+    <p class="hero-lupa"><span class="ponto-lupa" aria-hidden="true"></span>Um produto do Grupo Lupa 1 · do portal à TV aberta no canal 8.1</p>
+    <a class="hero-desce" href="#o-kactus">Desce aí</a>
+  </div>
+  <!-- a serra do Morro do Pai Inácio no fim de tarde, em 4K (foto: Dramatizar, Wikimedia Commons, CC BY-SA 4.0; céu estendido). O "Kactus" gigante fica ENTRE o céu e as serras (profundidade) -->
+  <div class="hero-serra" aria-hidden="true"><img src="assets/img/ambiente/serra-fundo-1920.jpg" srcset="assets/img/ambiente/serra-fundo-1920.jpg 1920w, assets/img/ambiente/serra-fundo-3840.jpg 3840w" sizes="100vw" width="3840" height="2160" alt="" fetchpriority="high"></div>
+  <div class="hero-serra frente" aria-hidden="true"><img src="assets/img/ambiente/serra-fundo-1920.jpg" srcset="assets/img/ambiente/serra-fundo-1920.jpg 1920w, assets/img/ambiente/serra-fundo-3840.jpg 3840w" sizes="100vw" width="3840" height="2160" alt=""></div>
+</section>
+
+<!-- ============ O KACTUS ============ -->
+<section class="secao noite tem-fundo" id="o-kactus">
+  <p class="fundo-palavra" aria-hidden="true">prosa</p>
+  <div class="conteiner">
+    <div class="cabeca"><span class="cabeca-num">(01)</span><span class="cabeca-rotulo"><span class="xilo" data-xilo="microfone"></span>O Kactus</span><span class="cabeca-info">Teresina, Piauí</span></div>
+    <div class="abre">
+      <div class="abre-texto">
+        <h2 class="mix t2">Prosa boa, gente <em>de verdade</em></h2>
+        <p class="frase">Aqui senta gente de todo canto, cada uma com uma história pra contar. <b>Conversa sem pressa e sem roteiro engessado,</b> do jeito que o nordestino gosta: <b>olho no olho.</b></p>
+      </div>
+      <!-- foto: no estúdio do Kactus, rindo no meio da prosa ("Prosa boa, gente de verdade").
+           A foto entra inteira, com a cortina do estúdio, e some suave nas bordas (sem recorte) -->
+      <figure class="retrato retrato-palco" aria-hidden="true">
+        <span class="enfeite xilo gira" data-xilo="sol" aria-hidden="true"></span>
+        <div class="retrato-corpo"><img src="assets/img/apresentador-estudio-palco-700.jpg" srcset="assets/img/apresentador-estudio-palco-700.jpg 700w, assets/img/apresentador-estudio-palco-1100.jpg 1100w" sizes="(min-width: 900px) 30vw, 72vw" alt="" width="700" height="984" loading="lazy" decoding="async"></div>
+      </figure>
+    </div>
+
+    <ul class="pilares">
+      <li><span class="xilo pilar-icone" data-xilo="microfone"></span><h3>Conversa de verdade</h3><p>Entrevista com tempo pra história respirar e o convidado mostrar quem é.</p></li>
+      <li><span class="xilo pilar-icone" data-xilo="passaro"></span><h3>Gente de todo canto</h3><p>Convidados de áreas diferentes. Cada episódio puxa um público novo pra perto.</p></li>
+      <li><span class="xilo pilar-icone" data-xilo="sol"></span><h3>Da internet pra TV aberta</h3><p>Episódios e cortes nas plataformas digitais, com reprise na TV aberta pelo canal 8.1.</p></li>
+    </ul>
+  </div>
+
+  <div class="varal-bloco">
+    <div class="conteiner"><h3 class="mix t3">Quem já sentou no banco do <em>Kactus</em></h3></div>
+    <!-- o varal fica no sertão: céu de fim de tarde, chapada, morros de topo chato e chão de caatinga
+         (camadas em assets/img/sertao, geradas por ferramentas/sertao-svg.js), com mandacarus e estacas segurando a corda -->
+    <div class="varal" id="varal">
+      <div class="varal-ceu" aria-hidden="true"></div>
+      <div class="varal-camada longe" data-v=".04" aria-hidden="true"></div>
+      <div class="varal-camada meio" data-v=".12" aria-hidden="true"></div>
+      <div class="varal-camada chao-meio" data-v=".38" aria-hidden="true"></div>
+      <div class="varal-camada chao-perto" data-v="1" aria-hidden="true"></div>
+      <div class="varal-faixa">
+        <svg class="varal-postes" aria-hidden="true" focusable="false"></svg>
+        <div class="varal-trilho" id="varalTrilho"></div>
+      </div>
+      <canvas class="varal-areia" aria-hidden="true"></canvas>
+    </div>
+  </div>
+
+  <div class="conteiner">
+    <div class="cortes" id="cortes" hidden>
+      <h3 class="mix t3">Cortes pra <em>assistir</em></h3>
+      <div class="cortes-grade" id="cortesGrade"></div>
+    </div>
+    <div class="plataformas" id="plataformas" hidden>
+      <p class="rotulo">escute e assista em</p>
+      <div class="plataformas-lista" id="plataformasLista"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APRESENTADOR ============ -->
+<section class="sobre dia estudio" id="apresentador">
+  <span class="enfeite xilo gira enfeite-estudio" data-xilo="sol" aria-hidden="true"></span>
+  <div class="renda" style="--renda-cor: var(--cafe)" aria-hidden="true"></div>
+  <!-- foto: arregaçando a manga, olhando pro texto ("Mais que um microfone": trabalho, projetos) -->
+  <div class="sobre-foto" aria-hidden="true">
+    <img src="assets/img/apresentador-mangas-1200.jpg" srcset="assets/img/apresentador-mangas-800.jpg 800w, assets/img/apresentador-mangas-1200.jpg 1200w, assets/img/apresentador-mangas-1800.jpg 1800w" sizes="(min-width: 900px) 52vw, 100vw" alt="" width="1200" height="1800" loading="lazy" decoding="async">
+  </div>
+  <div class="sobre-texto">
+    <div class="cabeca"><span class="cabeca-num">(02)</span><span class="cabeca-rotulo"><span class="xilo" data-xilo="chapeu"></span>Quem tá por trás do microfone</span><span class="cabeca-info">Bancada do Boa Tarde, Boa Tarde!</span></div>
+    <h2 class="mix t2">Mais que um <em>microfone</em></h2>
+    <p class="sobre-nome" id="nomeApresentador"></p>
+    <blockquote class="sobre-citacao">
+      <p>“Minha atuação vai além do microfone. Trabalho conectando ideias, pessoas e marcas, desenvolvendo projetos de comunicação, conteúdos e experiências que geram oportunidades.”</p>
+    </blockquote>
+    <ul class="etiquetas" id="funcoes"></ul>
+    <p class="sobre-tv"><span class="xilo" data-xilo="estrela"></span><span>Na bancada do <b>Boa Tarde, Boa Tarde!</b> De segunda a sexta, às 13h30, na TV Lupa 1.</span></p>
+  </div>
+  <canvas class="grama grama-sobre" aria-hidden="true"></canvas>
+</section>
+
+<!-- ============ LUPA 1 E NÚMEROS ============ -->
+<section class="secao noite verde tem-fundo" id="lupa1">
+  <p class="fundo-palavra" aria-hidden="true">vitrine</p>
+  <div class="revoada" aria-hidden="true"><span class="passaro xilo" data-xilo="passaro"></span><span class="passaro xilo" data-xilo="passaro"></span><span class="passaro xilo" data-xilo="passaro"></span></div>
+  <div class="conteiner">
+    <div class="cabeca"><span class="cabeca-num">(03)</span><span class="cabeca-rotulo"><span class="ponto-lupa" aria-hidden="true"></span>O Kactus é Lupa 1</span><span class="cabeca-info">TV aberta, canal 8.1</span></div>
+    <h2 class="mix t2">Um podcast, um <em>ecossistema inteiro</em></h2>
+    <p class="frase">O Kactus é produto do Grupo Lupa 1: <b>portal, TV aberta no canal 8.1 e redes que não param de crescer.</b> Quem aparece no podcast entra nessa vitrine toda.</p>
+
+    <div class="metricas-kactus" id="metricasKactus" hidden>
+      <h3 class="mix t3">Os números do <em>Kactus</em></h3>
+      <div class="metricas-kactus-grade" id="metricasKactusGrade"></div>
+    </div>
+
+    <div class="lupa-grade">
+      <div class="lupa-numeros">
+        <div class="barras" id="barras" role="img" aria-label="Crescimento das visualizações do Grupo Lupa 1: Kwai mais 97 por cento, TikTok mais 108 por cento, YouTube mais 203 por cento.">
+        </div>
+        <p class="barras-legenda">crescimento das visualizações em um mês</p>
+        <dl class="destaques" id="destaques"></dl>
+      </div>
+
+      <article class="vinculo pesponto">
+        <p class="vinculo-selo"><span class="ponto-lupa" aria-hidden="true"></span>tv lupa 1, canal 8.1</p>
+        <h3 class="vinculo-titulo">O vínculo com a Lupa 1</h3>
+        <ul class="vinculo-lista">
+          <li><b>TV aberta no canal 8.1</b><span>Teresina, Timon e mais 12 cidades no sinal. Afiliada da TV A Crítica.</span></li>
+          <li><b>Boa Tarde, Boa Tarde!</b><span>De segunda a sexta, 13h30, com Tony Trindade. O apresentador do Kactus está na bancada.</span></li>
+          <li id="vinculoReprise"><b>Reprise na TV aberta</b><span>Os episódios do Kactus também passam no canal 8.1.</span></li>
+          <li><b>Tony Trindade</b><span>Liderança do Grupo Lupa 1 e referência na trajetória do projeto. 68% dos entrevistados reconhecem Tony como apresentador com credibilidade*.</span></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+
+  <div class="esteira esteira-lupa" aria-hidden="true">
+    <div class="esteira-trilho" id="esteiraLupa" style="--dur: 55s"></div>
+  </div>
+  <div class="conteiner"><p class="miudo fonte" id="fonteLupa"></p></div>
+</section>
+
+<!-- ============ PROJETOS ============ -->
+<section class="secao dia projetos-roda" id="projetos">
+  <div class="renda" style="--renda-cor: var(--cafe)" aria-hidden="true"></div>
+  <div class="bandeirolas" id="bandeirolas" aria-hidden="true"></div>
+  <!-- v2: as cartas ficam juntas no canto esquerdo e vão girando/aparecendo com a rolagem (mesma mecânica da roleta do diagnóstico) -->
+  <div class="roda-trilho" id="rodaTrilho">
+    <div class="roda-palco">
+      <div class="conteiner roda-grade">
+        <div class="roda-cartas" id="rodaCartas"></div>
+        <div class="roda-texto">
+          <div class="cabeca"><span class="cabeca-num">(04)</span><span class="cabeca-rotulo"><span class="xilo" data-xilo="estrela"></span>Projetos e portfólio</span><span class="cabeca-info">Do roteiro ao palco</span></div>
+          <h2 class="mix t2 junta">O que a gente faz <em>além do podcast</em></h2>
+          <!-- v4: o nome do serviço fica na carta da roda; aqui do lado vem a descrição (sem repetir o nome) -->
+          <div class="roda-desc" id="rodaDesc" aria-live="polite"></div>
+          <div class="roda-barra"><i></i></div>
+          <ol class="roda-pontos" id="rodaIndice"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PARA SUA MARCA ============ -->
+<section class="secao noite verde tem-fundo" id="para-sua-marca">
+  <p class="fundo-palavra" aria-hidden="true">marca</p>
+  <!-- v3: palco com as cartas no centro (uma passa pro lado e a próxima assume), formatos à direita e o Case do mês -->
+  <div class="marca-trilho" id="marcaTrilho">
+    <div class="marca-palco">
+      <!-- a Pedra Furada (Serra da Capivara, PI) de noite com a Via Láctea (foto: Thiago Campi, Wikimedia Commons, CC BY-SA 4.0) -->
+      <img class="marca-fundo" src="assets/img/ambiente/pedra-furada-1600.jpg" srcset="assets/img/ambiente/pedra-furada-1600.jpg 1600w, assets/img/ambiente/pedra-furada-2560.jpg 2560w" sizes="100vw" width="2560" height="1706" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <div class="conteiner marca-grade">
+        <div class="marca-texto">
+          <div class="cabeca"><span class="cabeca-num">(05)</span><span class="cabeca-rotulo"><span class="xilo" data-xilo="mandacaru"></span>Pra sua marca</span></div>
+          <h2 class="mix t2">Sua marca <em>no meio da prosa</em></h2>
+          <p class="frase">Isso aqui não é cardápio fechado, visse? <b>É ponto de partida.</b> A gente junta o formato que faz sentido pro seu negócio e <b>monta a estratégia com você.</b></p>
+          <div class="marca-acoes"><a class="btn" href="diagnostico.html" data-ir-diagnostico>Monte sua estratégia</a><span class="marca-conta" id="marcaConta">01 / 10</span></div>
+        </div>
+        <div class="marca-cartas" id="marcaCartas">
+          <div class="marca-bolha" aria-hidden="true"><span class="xilo" data-xilo="microfone"></span><span class="xilo" data-xilo="mandacaru"></span><span class="xilo" data-xilo="sol"></span></div>
+        </div>
+        <ol class="marca-lista" id="marcaLista"></ol>
+      </div>
+      <article class="marca-case">
+        <div class="marca-case-arte" aria-hidden="true"><span class="enf xilo" data-xilo="sol"></span><span class="xilo" data-xilo="estrela"></span></div>
+        <div><small>Case do mês</small><h4>[Nome da marca]</h4>
+          <div class="tags"><span>Patrocínio do Kactus</span><span>Divulgação nas redes</span></div>
+          <a class="btn claro" href="#contato">Ver o case</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="chamada dia estudio" id="chamada">
+  <span class="enfeite xilo gira-volta enfeite-estudio" data-xilo="estrela" aria-hidden="true"></span>
+  <!-- foto: apontando pra quem lê ("É com você, empresário") -->
+  <div class="chamada-foto" aria-hidden="true">
+    <img src="assets/img/apresentador-apontando-voce-1200.jpg" srcset="assets/img/apresentador-apontando-voce-800.jpg 800w, assets/img/apresentador-apontando-voce-1200.jpg 1200w, assets/img/apresentador-apontando-voce-1800.jpg 1800w" sizes="(min-width: 900px) 52vw, 100vw" alt="" width="1200" height="1800" loading="lazy" decoding="async">
+  </div>
+  <div class="chamada-texto">
+    <div class="cabeca"><span class="cabeca-num">(06)</span><span class="cabeca-rotulo">É com você, empresário</span><span class="cabeca-info">10 perguntas, uns 3 minutinhos</span></div>
+    <h2 class="mix t2">Bora montar sua <em>estratégia de divulgação?</em></h2>
+    <p class="lead">São 10 perguntas rapidinhas. No final, você vê o pacote que mais combina com a sua marca e já marca uma conversa com a gente.</p>
+    <div class="chamada-acoes">
+      <a class="btn" href="diagnostico.html" data-ir-diagnostico>Monte sua estratégia</a>
+      <span class="miudo">leva uns 3 minutinhos</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ CONTATO / RODAPÉ ============ -->
+<footer class="rodape noite verde" id="contato">
+  <div class="renda" style="--renda-cor: var(--estudio)" aria-hidden="true"></div>
+  <div class="conteiner"><div class="cabeca"><span class="cabeca-num">(07)</span><span class="cabeca-rotulo"><span class="xilo" data-xilo="sol"></span>Contato</span><span class="cabeca-info">Teresina, Piauí</span></div></div>
+  <div class="conteiner rodape-grade">
+    <div>
+      <h2 class="mix t2">Bora <em>prosear?</em></h2>
+      <p class="lead">Chama a gente do jeito que for melhor pra você.</p>
+      <div class="contatos" id="contatos"></div>
+    </div>
+    <div class="rodape-info">
+      <img src="assets/img/kactus-selo.png" alt="" width="96" height="96" loading="lazy">
+      <p><b>Kactus Podcast</b><br>Um produto do Grupo Lupa 1.<br>Teresina, Piauí.</p>
+      <p class="miudo"><button class="link-botao" id="abrirPrivacidade">Política de privacidade</button></p>
+      <p class="miudo" id="creditos"></p>
+      <p class="miudo creditos-fotos">Fotos de paisagem: Morro do Pai Inácio por <a href="https://commons.wikimedia.org/wiki/File:PNM_do_Morro_do_Pai_In%C3%A1cio_-_Dramatizar(003).jpg" target="_blank" rel="noopener">Dramatizar</a> e Pedra Furada por <a href="https://commons.wikimedia.org/wiki/File:Parque_nacional_serra_da_capivara-THIAGO_CAMPI-03.jpg" target="_blank" rel="noopener">Thiago Campi</a> (Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt_BR" target="_blank" rel="noopener">CC BY-SA 4.0</a>; céu da abertura estendido e cores ajustadas).</p>
+    </div>
+  </div>
+  <span class="enfeite xilo gira enfeite-nascente" data-xilo="sol" aria-hidden="true"></span>
+  <p class="rodape-frase" aria-hidden="true">Com o Kactus, o sertão floresce</p>
+  <canvas class="grama grama-rodape" data-flores data-capivaras data-base=".05" aria-hidden="true"></canvas>
+</footer>
+
+<dialog class="privacidade" id="privacidade">
+  <h2>Política de privacidade</h2>
+  <p>As informações enviadas no diagnóstico (nome, contato e respostas) servem só pra equipe do Kactus entender sua empresa e preparar uma proposta. Os dados não são vendidos nem repassados a terceiros. Você pode pedir a exclusão a qualquer momento pelos nossos contatos.</p>
+  <p class="miudo">Texto provisório. A versão final precisa ser revisada conforme a LGPD.</p>
+  <form method="dialog"><button class="btn">Entendi</button></form>
+</dialog>
+
+<div class="cortina" id="cortina" aria-hidden="true"></div>
+
+<script src="js/config.js?v=20261123c"></script>
+<script src="js/comum.js?v=20261123c"></script>
+<script src="js/grama.js?v=20261123c"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="js/poeira.js?v=20261123c" defer></script>
+<script src="js/secoes-v2.js?v=20261123c" defer></script>
+<script src="js/varal.js?v=20261123c" defer></script>
+  <script src="js/home.js?v=20261123c" defer></script>
+</body>
+</html>
